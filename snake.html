@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Snake Arcade</title>
+
+<style>
+/* ====== 2000s ARCADE STYLE ====== */
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  background: radial-gradient(circle at top, #111, #000);
+  font-family: Arial Black, Arial, sans-serif;
+  color: white;
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #00ffcc;
+  text-shadow: 0 0 10px #00ffcc;
+}
+
+canvas {
+  background: #111;
+  border: 3px solid #00ff88;
+  box-shadow: 0 0 20px #00ff88;
+}
+
+/* GAME OVER SCREEN */
+#gameOver {
+  position: absolute;
+  text-align: center;
+  display: none;
+  color: white;
+}
+
+#gameOver h1 {
+  font-size: 40px;
+  color: red;
+  text-shadow: 0 0 10px red;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🐍 SNAKE ARCADE</h1>
+
+<canvas id="game" width="400" height="400"></canvas>
+
+<div id="gameOver">
+  <h1>GAME OVER 💀</h1>
+  <p>Press SPACE to restart</p>
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const gameOverUI = document.getElementById("gameOver");
+
+const grid = 20;
+
+let snake, dx, dy, food, score, count, isGameOver;
+
+function initGame() {
+  snake = [
+    { x: 200, y: 200 },
+    { x: 180, y: 200 },
+    { x: 160, y: 200 },
+    { x: 140, y: 200 }
+  ];
+
+  dx = grid;
+  dy = 0;
+
+  score = 0;
+  count = 0;
+  isGameOver = false;
+
+  gameOverUI.style.display = "none";
+
+  food = randomFood();
+}
+
+function randomFood() {
+  return {
+    x: Math.floor(Math.random() * 20) * grid,
+    y: Math.floor(Math.random() * 20) * grid
+  };
+}
+
+function drawSnakePart(x, y, index) {
+  ctx.fillStyle = "#00ff88";
+  ctx.beginPath();
+  ctx.roundRect(x, y, grid - 2, grid - 2, 6);
+  ctx.fill();
+
+  if (index === 0) {
+    ctx.fillStyle = "white";
+
+    if (dx > 0) {
+      ctx.fillRect(x + 12, y + 4, 3, 3);
+      ctx.fillRect(x + 12, y + 12, 3, 3);
+    } else if (dx < 0) {
+      ctx.fillRect(x + 4, y + 4, 3, 3);
+      ctx.fillRect(x + 4, y + 12, 3, 3);
+    } else if (dy > 0) {
+      ctx.fillRect(x + 4, y + 12, 3, 3);
+      ctx.fillRect(x + 12, y + 12, 3, 3);
+    } else if (dy < 0) {
+      ctx.fillRect(x + 4, y + 4, 3, 3);
+      ctx.fillRect(x + 12, y + 4, 3, 3);
+    }
+  }
+}
+
+function drawApple(x, y) {
+  ctx.fillStyle = "red";
+  ctx.beginPath();
+  ctx.arc(x + grid/2, y + grid/2, grid/2 - 2, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function endGame() {
+  isGameOver = true;
+  gameOverUI.style.display = "block";
+}
+
+function gameLoop() {
+  requestAnimationFrame(gameLoop);
+
+  if (isGameOver) return;
+
+  if (++count < 6) return;
+  count = 0;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const head = {
+    x: snake[0].x + dx,
+    y: snake[0].y + dy
+  };
+
+  if (
+    head.x < 0 ||
+    head.x >= canvas.width ||
+    head.y < 0 ||
+    head.y >= canvas.height
+  ) {
+    endGame();
+    return;
+  }
+
+  snake.unshift(head);
+
+  if (head.x === food.x && head.y === food.y) {
+    score++;
+    food = randomFood();
+  } else {
+    snake.pop();
+  }
+
+  drawApple(food.x, food.y);
+
+  snake.forEach((segment, index) => {
+    drawSnakePart(segment.x, segment.y, index);
+
+    for (let i = index + 1; i < snake.length; i++) {
+      if (segment.x === snake[i].x && segment.y === snake[i].y) {
+        endGame();
+      }
+    }
+  });
+
+  ctx.fillStyle = "white";
+  ctx.fillText("Score: " + score, 10, 15);
+}
+
+initGame();
+requestAnimationFrame(gameLoop);
+
+document.addEventListener("keydown", e => {
+  if (isGameOver && e.code === "Space") {
+    initGame();
+    return;
+  }
+
+  if (e.key === "ArrowLeft" && dx === 0) {
+    dx = -grid; dy = 0;
+  } else if (e.key === "ArrowUp" && dy === 0) {
+    dx = 0; dy = -grid;
+  } else if (e.key === "ArrowRight" && dx === 0) {
+    dx = grid; dy = 0;
+  } else if (e.key === "ArrowDown" && dy === 0) {
+    dx = 0; dy = grid;
+  }
+});
+</script>
+
+</body>
+</html>

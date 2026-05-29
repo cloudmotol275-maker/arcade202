@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Retro Arcade 2000s</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", Arial;
+  background: #008080;
+  overflow: hidden;
+}
+
+/* 🔥 BACKGROUND (FIX: can't block clicks) */
+.bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #ffffff22 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; /* ✅ IMPORTANT FIX */
+  z-index: 0;
+}
+
+/* HEADER */
+.header {
+  background: #000080;
+  color: yellow;
+  padding: 5px;
+  position: relative;
+  z-index: 2;
+}
+
+/* SETTINGS BUTTON */
+.settings-btn {
+  position: absolute;
+  top: 40px;
+  right: 10px;
+  z-index: 5;
+  background: #d4d0c8;
+  border: 2px solid black;
+  cursor: pointer;
+}
+
+/* SETTINGS WINDOW */
+.settings {
+  position: absolute;
+  top: 120px;
+  right: 20px;
+  width: 220px;
+  background: #c0c0c0;
+  border: 2px solid black;
+  z-index: 10;
+}
+
+.settings.hidden {
+  display: none;
+}
+
+.settings-title {
+  background: #000080;
+  color: white;
+  padding: 5px;
+}
+
+.settings-body {
+  padding: 10px;
+}
+
+/* MAIN WINDOW */
+.window {
+  width: 420px;
+  margin: 90px auto;
+  border: 3px solid white;
+  background: #c0c0c0;
+  box-shadow: 4px 4px black;
+  position: relative;
+  z-index: 3;
+}
+
+.titlebar {
+  background: linear-gradient(#000080, #000040);
+  color: white;
+  padding: 5px;
+}
+
+.content {
+  text-align: center;
+  padding: 20px;
+}
+
+/* LOGO */
+.logo {
+  width: 120px;
+  border: 2px solid black;
+  background: white;
+  padding: 5px;
+}
+
+/* 🔥 BUTTONS (CLICKABLE) */
+.btn {
+  display: block;
+  margin: 10px;
+  padding: 10px;
+  background: #d4d0c8;
+  border-top: 2px solid white;
+  border-left: 2px solid white;
+  border-right: 2px solid black;
+  border-bottom: 2px solid black;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  position: relative;
+  z-index: 6; /* 🔥 ensures clickable */
+}
+
+.btn:hover {
+  background: #f0e68c;
+}
+
+/* FOOTER */
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #000080;
+  color: white;
+  text-align: center;
+  z-index: 2;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- HEADER -->
+<div class="header">
+  <marquee>🎮 RETRO ARCADE 2000s PORTAL - CLICK A GAME TO START 🎮</marquee>
+</div>
+
+<!-- SETTINGS BUTTON -->
+<button class="settings-btn" onclick="toggleSettings()">⚙️ Settings</button>
+
+<!-- SETTINGS WINDOW -->
+<div id="settings" class="settings hidden">
+  <div class="settings-title">Settings.exe</div>
+  <div class="settings-body">
+    <label><input type="checkbox" onchange="toggleDark()"> Dark Mode</label>
+    <br><br>
+    <button onclick="toggleSettings()">Close</button>
+  </div>
+</div>
+
+<!-- MAIN WINDOW -->
+<div class="window">
+
+  <div class="titlebar">Retro Arcade.exe</div>
+
+  <div class="content">
+
+    <img src="rodrick.png" class="logo">
+
+    <h2>🎮 Choose Your Game</h2>
+
+    <a href="snake.html" class="btn">🐍 Snake Game</a>
+    <a href="asteroids.html" class="btn">☄️ Asteroids</a>
+    <a href="chess.html" class="btn">♟️ Chess</a>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  🕹️ Retro Arcade 2000s • All Games Working • No Click Bugs
+</div>
+
+<script>
+function toggleSettings(){
+  document.getElementById("settings").classList.toggle("hidden");
+}
+
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
